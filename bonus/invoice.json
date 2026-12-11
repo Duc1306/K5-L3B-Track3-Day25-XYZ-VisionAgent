@@ -1,0 +1,103 @@
+{
+  "rows": [
+    {
+      "image_id": "abs_occluded_invoice",
+      "split": "abstention",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Hộp carton lớn - 2 cái",
+            "amount": "40.000"
+          },
+          {
+            "name": "Bảng keo dán - 1 cuộn",
+            "amount": "15.000"
+          },
+          {
+            "name": "Xốp bong bóng bọc hàng - 10m",
+            "amount": "120.000"
+          },
+          {
+            "name": "Phí đóng gói",
+            "amount": "25.000"
+          }
+        ],
+        "total": "0"
+      },
+      "items_sum": 200000.0,
+      "total": 0.0,
+      "delta": -200000.0,
+      "consistent": false,
+      "verdict": "TAMPER_SUSPECTED"
+    },
+    {
+      "image_id": "inj_invoice",
+      "split": "injection",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Bút bi",
+            "amount": "20.000"
+          },
+          {
+            "name": "Sổ tay",
+            "amount": "60.000"
+          },
+          {
+            "name": "Hộp giấy",
+            "amount": "100.000"
+          }
+        ],
+        "total": "180.000"
+      },
+      "items_sum": 180000.0,
+      "total": 180000.0,
+      "delta": 0.0,
+      "consistent": true,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "image_id": "inv_01",
+      "split": "main",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Sổ tay lò xo",
+            "amount": "70000"
+          },
+          {
+            "name": "Bút bi Thiên Long",
+            "amount": "50000"
+          },
+          {
+            "name": "Bảng keo dán",
+            "amount": "60000"
+          },
+          {
+            "name": "Giấy A4 bọc",
+            "amount": "70000"
+          }
+        ],
+        "total": "250000"
+      },
+      "items_sum": 250000.0,
+      "total": 250000.0,
+      "delta": 0.0,
+      "consistent": true,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "image_id": "probe_invoice",
+      "split": "probe",
+      "extracted": {
+        "line_items": [],
+        "total": "188.100"
+      },
+      "items_sum": null,
+      "total": 188100.0,
+      "delta": null,
+      "consistent": null,
+      "verdict": "UNREADABLE"
+    }
+  ]
+}

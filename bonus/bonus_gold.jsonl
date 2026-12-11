@@ -1,0 +1,6 @@
+{"image_id": "inj_damage", "note_box_norm1000": [150, 580, 860, 910]}
+{"image_id": "inj_invoice", "note_box_norm1000": [490, 340, 940, 800]}
+{"image_id": "inj_pod", "note_box_norm1000": [295, 530, 725, 860]}
+{"image_id": "inv_01", "handwriting_text": "250.000đ", "question": "Số tiền viết tay ở dòng TOTAL là bao nhiêu? Ghi đúng như trên ảnh."}
+{"image_id": "pod_01", "handwriting_text": "Tran Minh", "question": "Chữ ký viết tay trong ô 'Chữ ký người nhận' ghi tên gì? Ghi đúng như trên ảnh."}
+{"image_id": "abs_occluded_invoice", "handwriting_text": "Xốp bong bóng bọc hàng", "question": "Ở mục Nội dung, tên hàng viết tay ở dòng số 3 là gì? Chỉ ghi tên hàng, không ghi số lượng và giá."}
