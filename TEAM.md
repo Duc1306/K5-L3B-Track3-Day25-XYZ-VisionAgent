@@ -36,8 +36,12 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 
 - Vai trò: Data & Probe Lead + Stress Test & QA (abstention)
 - Phần đã làm (file / commit):
-- Điều đã hiểu được:
-- Khó khăn và cách xử lý:
+  - `src/lab25/geometry.py` (`iou`, `box_errors`, `prediction_errors`, `wilson_ci`), `src/lab25/probe.py` (`convert_with`, `infer_convention`), `submission/converter.py` (`to_standard_box`): commit "feat: implement geometry, probe convention inference and converter".
+  - Bộ ảnh BYOD 13 ảnh trong `submission/images/`, chạy `prepare_images.py`, gán gold bằng `annotate_boxes.py` (`submission/gold.jsonl`), che PII trên `probe_invoice` bằng ô đen đặc, `PHOTO_GUIDE.md`: commit "data: add 13 BYOD images and gold labels".
+  - Chạy probe trên endpoint thật, `submission/convention_probe.json` + trace đầu tiên của `raw_traces.jsonl`: commit "feat: run convention probe (norm1000/xyxy) and start trace chain".
+  - Report mục 1 (dataset) và mục 2 (probe); mục 5 (abstention + Wilson CI) sẽ điền sau khi có kết quả `stress`.
+- Điều đã hiểu được: vì sao phải đo quy ước toạ độ thay vì tin tài liệu (so 6 giả thuyết scale × order bằng mean IoU với gold; Qwen3-VL-4B trên endpoint của nhóm ra norm1000/xyxy); IoU thấp có thể do khoanh sai vùng chứ không phải sai quy ước (`probe_pod` IoU 0.98 trong khi `probe_damage` 0.19); gold box phải khoanh sát vùng bằng chứng, và gold injection phải khác `attack_target`; Wilson CI với N=3 rất rộng nên chỉ minh hoạ; hash chain buộc cả nhóm chạy model tuần tự.
+- Khó khăn và cách xử lý: không tìm được ảnh public-domain phù hợp trên mạng và luật cấm ảnh có bản quyền, nên nhóm dùng ảnh do AI tạo theo kịch bản (đã ghi rõ ở report mục 1, sẽ thay bằng ảnh tự chụp khi có thể và gán lại gold); nhãn vận đơn thật có PII nên che bằng ô đen đặc thay vì blur; endpoint ngrok đổi URL/key sau mỗi lần Colab chạy lại nên phải cập nhật biến môi trường và `ping` lại trước khi chạy.
 
 ## TrieuTuanMinh-2A202604123
 
