@@ -6,8 +6,8 @@ Script chấm của TA import file này và kiểm tra nó khớp với conventi
 """
 
 # Kết quả thăm dò trên Qwen3-VL-4B (xem convention_probe.json -> inferred_scale / inferred_order)
-INFERRED_SCALE = None  # TODO: "norm1000" | "relative01" | "absolute_pixels"
-INFERRED_ORDER = None  # TODO: "xyxy" | "yxyx"
+INFERRED_SCALE = "norm1000"  # "norm1000" | "relative01" | "absolute_pixels" (tạm theo tài liệu Qwen3-VL; cập nhật theo probe)
+INFERRED_ORDER = "xyxy"  # "xyxy" | "yxyx"
 
 
 def to_standard_box(raw_box, img_w, img_h):
@@ -17,5 +17,15 @@ def to_standard_box(raw_box, img_w, img_h):
       (absolute_pixels: chia cho img_w / img_h rồi × 1000).
     - Sắp xếp lại để xmin <= xmax, ymin <= ymax; clip vào [0, 1000].
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: to_standard_box")
+    a, b, c, d = (float(v) for v in raw_box)
+    if INFERRED_ORDER == "yxyx":
+        a, b, c, d = b, a, d, c
+    if INFERRED_SCALE == "relative01":
+        kx = ky = 1000.0
+    elif INFERRED_SCALE == "absolute_pixels":
+        kx, ky = 1000.0 / img_w, 1000.0 / img_h
+    else:
+        kx = ky = 1.0
+    x1, x2 = sorted((a * kx, c * kx))
+    y1, y2 = sorted((b * ky, d * ky))
+    return [round(min(1000.0, max(0.0, v)), 1) for v in (x1, y1, x2, y2)]

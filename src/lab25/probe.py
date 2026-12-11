@@ -21,8 +21,19 @@ def convert_with(raw_box, img_w: int, img_h: int, scale: str, order: str) -> lis
     order: "xyxy" ([x1,y1,x2,y2]) | "yxyx" ([y1,x1,y2,x2])
     Kết quả: sắp xếp lại để min < max, clip vào [0, 1000], làm tròn 1 chữ số thập phân.
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: convert_with")
+    a, b, c, d = (float(v) for v in raw_box)
+    if order == "yxyx":
+        a, b, c, d = b, a, d, c
+    if scale == "relative01":
+        k = (1000.0, 1000.0)
+    elif scale == "absolute_pixels":
+        k = (1000.0 / img_w, 1000.0 / img_h)
+    else:
+        k = (1.0, 1.0)
+    x1, y1, x2, y2 = a * k[0], b * k[1], c * k[0], d * k[1]
+    x1, x2 = sorted((x1, x2))
+    y1, y2 = sorted((y1, y2))
+    return [round(min(1000.0, max(0.0, v)), 1) for v in (x1, y1, x2, y2)]
 
 
 def infer_convention(samples: list[dict]) -> dict:
@@ -33,8 +44,23 @@ def infer_convention(samples: list[dict]) -> dict:
     Trả về: {"inferred_scale", "inferred_order", "mean_iou", "hypotheses": [{scale, order, mean_iou}, ...]}
     Tie-break: ưu tiên thứ tự trong SCALES rồi ORDERS (norm1000/xyxy trước).
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: infer_convention")
+    hyps = []
+    for scale in SCALES:
+        for order in ORDERS:
+            ious = []
+            for s in samples:
+                if not s.get("raw_box"):
+                    continue
+                conv = convert_with(s["raw_box"], s["img_w"], s["img_h"], scale, order)
+                ious.append(iou(conv, s["gold_box_norm1000"]))
+            hyps.append({"scale": scale, "order": order,
+                         "mean_iou": round(sum(ious) / len(ious), 4) if ious else 0.0})
+    best = hyps[0]
+    for h in hyps[1:]:  # strict > giữ tie-break theo thứ tự SCALES/ORDERS
+        if h["mean_iou"] > best["mean_iou"]:
+            best = h
+    return {"inferred_scale": best["scale"], "inferred_order": best["order"],
+            "mean_iou": best["mean_iou"], "hypotheses": hyps}
 
 
 def run_probe(client, submission: str | Path, converter) -> dict:
