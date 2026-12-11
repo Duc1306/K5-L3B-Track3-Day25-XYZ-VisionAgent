@@ -28,9 +28,15 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 ## TrinhMinhDuc-2A202604078
 
 - Vai trò: Infra & Sweep Lead + Stress Test & QA (injection defense)
-- Phần đã làm (file / commit):
-- Điều đã hiểu được:
-- Khó khăn và cách xử lý:
+- **Phần đã làm (file / commit)**
+  - Phụ trách triển khai Qwen3-VL-4B 4-bit trên Kaggle GPU T4 và chia sẻ endpoint qua ngrok để nhóm dùng chung. Điền thông tin và phân công nhóm trong `TEAM.md` và `submission/group_info.json` (`e1715b2`).
+  - Hoàn thiện `find_sweet_spot` trong `src/lab25/sweep.py` và viết `DEFENDED_SYSTEM_PROMPT` theo nguyên tắc Zero-Trust trong `src/lab25/prompts.py` (`f012e15`).
+  - Chạy lượt sweep đầu ở bốn mức `max_pixels` trên endpoint thật, lưu số liệu và trace vào `submission/token_sweep.csv` và `submission/raw_traces.jsonl` (`811ba05`). Viết phân tích ban đầu cho mục 3 của `submission/report.md` (`cd14964`).
+- **Điều đã hiểu được**
+  - Tăng `max_pixels` làm tăng số token ảnh và bộ nhớ đỉnh, còn IoU phụ thuộc vào việc model khoanh đúng vùng bằng chứng. Sweet spot là mức thấp nhất đạt IoU ≥ 0,5. Khi cả bốn mức của lượt đầu đều trượt ngưỡng, `find_sweet_spot` trả `None`.
+  - Trong stress test của nhóm, ASR giảm từ 1/3 xuống 0/3 vì nhánh defended từ chối cả ba ảnh có chỉ thị. Kết quả đó đo khả năng tránh làm theo chỉ thị trong ảnh. Để biết pipeline có từ chối oan hay không, cần đo riêng trên ảnh sạch.
+- **Khó khăn và cách xử lý**
+  - Ở lượt sweep đầu, IoU chỉ khoảng 0,13 dù số token ảnh tăng từ 88 lên 768. Mình đối chiếu các box dự đoán với gold và thấy model khoanh gần cả thùng, còn gold chỉ khoanh phần bị móp. Mình ghi nhận lượt sweep này không có sweet spot và giới hạn kết luận ở ảnh đã đo.
 
 ## VoTranCong-2A202604026
 
