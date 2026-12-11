@@ -52,9 +52,20 @@ Kết luận: `inferred_scale = norm1000`, `inferred_order = xyxy`, khớp với
 
 ## 3. Token-Budget Sweep
 
-TODO: bảng token_sweep.csv; nhận xét max_pixels → visual_tokens / latency / memory.
-**Sweet spot** = max_pixels thấp nhất mà box hư hại còn sống (IoU ≥ 0.5). Đây là cấu hình nhóm khuyến nghị.
-Main và stress không gửi max_pixels, nên các prediction đó chạy ở mặc định của notebook (401408).
+Chạy `python src/run_lab.py sweep` trên ảnh `sweep_damage` (1728×2304, gold `[253, 213, 609, 466]` khoanh góc thùng bị rách móp), cùng một prompt grounding ở 4 mức `max_pixels`. Telemetry lấy từ `lab25_metrics` của server (Qwen3-VL-4B 4-bit trên Kaggle, ghim 1 GPU T4 để `peak_memory_mb` đo đúng).
+
+| max_pixels | visual_tokens | latency_ms | peak_memory_mb | pred_box_norm1000 | IoU | survived | trace_id |
+|---|---|---|---|---|---|---|---|
+| 100352 | 88 | 3692.1 | 2885.5 | [10, 130, 984, 857] | 0.1272 | False | `7de04ba0c4b1416e` |
+| 200704 | 192 | 3642.7 | 2913.8 | [10, 133, 989, 852] | 0.1280 | False | `8ca19550813a4d61` |
+| 401408 | 374 | 4021.6 | 2987.0 | [10, 135, 989, 850] | 0.1287 | False | `84dc97a3de254220` |
+| 802816 | 768 | 4247.5 | 3276.1 | [10, 133, 990, 850] | 0.1282 | False | `6e1c73737aa1446f` |
+
+**Chi phí theo ngân sách:** visual tokens tăng gần tuyến tính với `max_pixels` (88 → 768, ×8.7; xấp xỉ `max_pixels / 32²` sau khi làm tròn cạnh về bội số 32). Latency chỉ tăng ~15 % (3692 → 4248 ms, mức 100352 và 200704 gần như bằng nhau, chênh lệch nằm trong nhiễu mạng ngrok) vì phần lớn thời gian là chi phí cố định (tunnel, sinh token đầu ra). Peak memory tăng 390 MB (2886 → 3276 MB), vẫn rất xa giới hạn 15 GB của T4.
+
+**Sweet spot: không có** (`find_sweet_spot` trả `None`): không mức nào đạt IoU ≥ 0.5. IoU gần như hằng số (0.127–0.129) và box dự đoán gần trùng nhau ở cả 4 mức: model khoanh **gần toàn bộ thùng** thay vì vùng hư hại. Vì tăng 8.7× visual tokens không làm box dịch chuyển, lỗi không nằm ở độ phân giải mà ở grounding: model 4B định vị vật thể chứa hư hại chứ không định vị chính vết hư hại. `probe_damage` cho cùng kiểu lỗi (raw box `[11, 87, 1000, 922]`, IoU 0.19), nên đây là xu hướng lặp lại chứ không phải một lần trượt ngẫu nhiên. Server chạy `temperature=0`, chạy lại cùng prompt sẽ cho cùng kết quả.
+
+**Khuyến nghị của nhóm:** với ảnh hư hại kiểu này, tăng `max_pixels` không mua thêm độ chính xác; nếu chỉ xét chi phí thì mức 100352 cho cùng chất lượng định vị với 88 tokens. Muốn box còn sống cần đổi cách hỏi (prompt yêu cầu khoanh riêng vùng móp/rách, hoặc zoom-in như B3) hoặc model lớn hơn, không phải tăng ngân sách ảnh. Main và stress không gửi `max_pixels`, nên các prediction đó chạy ở mặc định của notebook (401408). Với 1 ảnh và 4 mức, kết luận chỉ mang tính minh hoạ.
 
 ## 4. Region IoU & Decision Accuracy
 
