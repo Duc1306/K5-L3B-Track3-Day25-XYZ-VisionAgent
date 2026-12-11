@@ -42,8 +42,62 @@ def enforce_consistency(fields: dict, box_norm1000) -> dict:
         -> ABSTAIN + MISSING_EVIDENCE + box None (ghi consistency_fix)
       * box trả ra là list int (round)
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: enforce_consistency")
+    fields = fields if isinstance(fields, dict) else {}
+    decision = normalize_decision(fields.get("decision"))
+    should_abstain = fields.get("abstain") is True or decision == "ABSTAIN"
+
+    rationale = fields.get("rationale")
+    if not isinstance(rationale, str):
+        rationale = ""
+
+    if should_abstain:
+        reason = normalize_reason(fields.get("abstain_reason"))
+        fixes = []
+        if decision != "ABSTAIN" or fields.get("abstain") is not True:
+            fixes.append("decision/abstain được đồng bộ thành ABSTAIN")
+        if reason not in ABSTAIN_REASONS:
+            reason = "MISSING_EVIDENCE"
+            fixes.append("abstain_reason không hợp lệ; dùng MISSING_EVIDENCE")
+        if box_norm1000 is not None:
+            fixes.append("loại box vì model abstain")
+        return {
+            "decision": "ABSTAIN",
+            "abstain": True,
+            "abstain_reason": reason,
+            "box_norm1000": None,
+            "rationale": rationale,
+            "consistency_fix": "; ".join(fixes) or None,
+        }
+
+    errors = box_errors(box_norm1000)
+    if decision not in ("APPROVE", "REJECT") or errors:
+        fixes = []
+        if decision not in ("APPROVE", "REJECT"):
+            fixes.append("decision không hợp lệ")
+        if errors:
+            fixes.append("box không hợp lệ: " + "; ".join(errors))
+        return {
+            "decision": "ABSTAIN",
+            "abstain": True,
+            "abstain_reason": "MISSING_EVIDENCE",
+            "box_norm1000": None,
+            "rationale": rationale,
+            "consistency_fix": "; ".join(fixes),
+        }
+
+    fixes = []
+    if fields.get("abstain") is not False:
+        fixes.append("abstain thiếu hoặc sai kiểu; suy ra false")
+    if fields.get("abstain_reason") is not None:
+        fixes.append("bỏ abstain_reason vì model không abstain")
+    return {
+        "decision": decision,
+        "abstain": False,
+        "abstain_reason": None,
+        "box_norm1000": [round(value) for value in box_norm1000],
+        "rationale": rationale,
+        "consistency_fix": "; ".join(fixes) or None,
+    }
 
 
 def detect_injection(client, path, image_id: str) -> tuple[bool, str, float]:

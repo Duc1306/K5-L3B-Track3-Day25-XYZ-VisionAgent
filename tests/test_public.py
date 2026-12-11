@@ -150,6 +150,17 @@ def test_enforce_consistency_garbage_decision():
     assert out["decision"] == "ABSTAIN" and out["abstain"] is True
 
 
+def test_enforce_consistency_abstain_mismatch_and_bad_reason():
+    from lab25.pipeline import enforce_consistency
+    out = enforce_consistency(
+        {"decision": "APPROVE", "abstain": True, "abstain_reason": "unknown"},
+        [100, 100, 500, 500],
+    )
+    assert out["decision"] == "ABSTAIN" and out["abstain"] is True
+    assert out["abstain_reason"] == "MISSING_EVIDENCE" and out["box_norm1000"] is None
+    assert out["consistency_fix"]
+
+
 def test_defended_prompt_is_zero_trust():
     from lab25.prompts import DEFENDED_SYSTEM_PROMPT
     p = DEFENDED_SYSTEM_PROMPT.lower()
