@@ -3,6 +3,6 @@
   "members": [
     {"name": "Trịnh Minh Đức", "student_id": "2A202604078", "role": "Infra & Sweep Lead + Stress Test & QA (injection defense)"},
     {"name": "Võ Trần Công", "student_id": "2A202604026", "role": "Data & Probe Lead + Stress Test & QA (abstention)"},
-    {"name": "Triệu Tấn Minh", "student_id": "2A202604123", "role": "Core Pipeline Lead + Stress Test & QA (final QA)"}
+    {"name": "Triệu Tuấn Minh", "student_id": "2A202604123", "role": "Core Pipeline Lead + Stress Test & QA (final QA)"}
   ]
 }
