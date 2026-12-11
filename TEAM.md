@@ -39,7 +39,7 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 - Điều đã hiểu được:
 - Khó khăn và cách xử lý:
 
-## TrieuTanMinh-2A202604123
+## TrieuTuanMinh-2A202604123
 
 - Vai trò: Core Pipeline Lead + Stress Test & QA (final QA)
 - Phần đã làm (file / commit):
