@@ -13,7 +13,7 @@
 |---|---|---|---|---|
 | 1 | Trịnh Minh Đức | 2A202604078 | Infra & Sweep Lead + Stress Test & QA (injection defense) | Host Colab Qwen3-VL-4B + ngrok, chia endpoint; `sweep.find_sweet_spot`, chạy sweep (Bước 4); viết `DEFENDED_SYSTEM_PROMPT`, chạy stress (Bước 7); report mục 0, 3, 6; quản lý repo, chốt commit nộp |
 | 2 | Võ Trần Công | 2A202604026 | Data & Probe Lead + Stress Test & QA (abstention) | Thu thập 13 ảnh BYOD, che PII, `prepare_images.py`, gán gold box (Bước 1); `probe.convert_with`, `probe.infer_convention`, `converter.py`, chạy probe (Bước 3); report mục 1, 2, 5 (abstention + Wilson CI) |
-| 3 | Triệu Tấn Minh | 2A202604123 | Core Pipeline Lead + Stress Test & QA (final QA) | `geometry.py` (iou, box_errors, prediction_errors, wilson_ci); `enforce_consistency`, `overlay.py`, chạy main + overlays (Bước 5–6); report mục 4, 7 (ca chữ viết tay), 8; QA cuối: pytest, check, 11 mục, dọn placeholder còn sót |
+| 3 | Triệu Tuấn Minh | 2A202604123 | Core Pipeline Lead + Stress Test & QA (final QA) | `geometry.py` (iou, box_errors, prediction_errors, wilson_ci); `enforce_consistency`, `overlay.py`, chạy main + overlays (Bước 5–6); report mục 4, 7 (ca chữ viết tay), 8; QA cuối: pytest, check, 11 mục, dọn placeholder còn sót |
 
 Nhóm 3 người: xoá dòng 4 ở đây, trong `submission/group_info.json` và trong mục 0 của `submission/report.md`. Chia phần Stress Test & QA cho 3 người và ghi rõ trong cột đóng góp.
 
