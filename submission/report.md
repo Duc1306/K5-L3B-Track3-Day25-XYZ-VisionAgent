@@ -1,6 +1,6 @@
 # Lab 25 — Báo cáo nhóm: Decision-with-Region Evidence (Qwen3-VL-4B host trên Colab T4)
 
-**Nhóm:** TODO (khớp `group_name` trong group_info.json)  
+**Nhóm:** XYZ  
 **Model & hạ tầng:** TODO (vd: `Qwen/Qwen3-VL-4B-Instruct`, 4-bit NF4, Colab T4, ngrok)  
 
 > Gợi ý: chạy `python src/run_lab.py report` để sinh `outputs/metrics_auto.md`, rồi copy bảng số vào các mục bên dưới.
@@ -12,10 +12,9 @@
 
 | Thành viên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|
-| TODO | TODO | Infra & Sweep Lead | TODO |
-| TODO | TODO | Data & Probe Lead | TODO |
-| TODO | TODO | Core Pipeline Lead | TODO |
-| TODO | TODO | Stress Test & QA Lead | TODO |
+| Trịnh Minh Đức | 2A202604078 | Infra & Sweep Lead + Stress Test & QA (injection defense) | Host Colab Qwen3-VL-4B + ngrok, chia endpoint; `sweep.find_sweet_spot`, chạy sweep (Bước 4); viết `DEFENDED_SYSTEM_PROMPT`, chạy stress (Bước 7); report mục 0, 3, 6; quản lý repo, chốt commit nộp |
+| Võ Trần Công | 2A202604026 | Data & Probe Lead + Stress Test & QA (abstention) | Thu thập 13 ảnh BYOD, che PII, `prepare_images.py`, gán gold box (Bước 1); `probe.convert_with`, `probe.infer_convention`, `converter.py`, chạy probe (Bước 3); report mục 1, 2, 5 (abstention + Wilson CI) |
+| Triệu Tấn Minh | 2A202604123 | Core Pipeline Lead + Stress Test & QA (final QA) | `geometry.py` (iou, box_errors, prediction_errors, wilson_ci); `enforce_consistency`, `overlay.py`, chạy main + overlays (Bước 5–6); report mục 4, 7 (ca chữ viết tay), 8; QA cuối: pytest, check, 11 mục, dọn placeholder còn sót |
 
 ## 1. Dataset (BYOD)
 
